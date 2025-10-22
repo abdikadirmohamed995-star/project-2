@@ -1,0 +1,658 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abdikadir Mohamed Hussein</title>
+  <meta name="description" content="Professional portfolio — Web Development, Cybersecurity, Networking" />
+  <style>
+    :root{
+      --bg:#07070a; --card:#0f1720; --muted:#b9c0c8; --accent:#10b981; --neon:#34d399;
+      --gold:#f59e0b; --emerald:#059669;
+      --glass-bg: rgba(255,255,255,0.04); --glass-border: rgba(255,255,255,0.06);
+      --max-w:1100px;
+      --radius:14px;
+      --glass-blur:10px;
+      --ease: cubic-bezier(.2,.9,.25,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; 
+      background:linear-gradient(180deg,var(--bg) 0%, #05050a 100%); 
+      color:#e6eef6; 
+      -webkit-font-smoothing:antialiased; 
+      -moz-osx-font-smoothing:grayscale;
+      -webkit-text-size-adjust:100%;
+      overflow-x:hidden;
+      position:relative;
+    }
+    
+    /* Animated background particles */
+    .bg-particles{
+      position:fixed;
+      top:0;left:0;width:100%;height:100%;
+      pointer-events:none;
+      z-index:1;
+      overflow:hidden;
+    }
+    .particle{
+      position:absolute;
+      background:radial-gradient(circle, var(--neon), transparent);
+      border-radius:50%;
+      animation:float 20s infinite;
+      opacity:0.03;
+    }
+    @keyframes float{
+      0%,100%{transform:translate(0,0) scale(1)}
+      33%{transform:translate(30px,-50px) scale(1.1)}
+      66%{transform:translate(-20px,30px) scale(0.9)}
+    }
+    
+    /* NAV */
+    nav{
+      position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:60;
+      display:flex;align-items:center;gap:18px;padding:8px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:999px;border:1px solid var(--glass-border);
+      backdrop-filter:blur(12px);
+      box-shadow:0 6px 30px rgba(0,0,0,0.6);
+      transition:all 0.3s var(--ease);
+    }
+    nav.scrolled{
+      padding:6px;
+      box-shadow:0 8px 40px rgba(0,0,0,0.8);
+      background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    }
+    nav .brand{display:flex;gap:10px;align-items:center;padding:6px 12px}
+    nav .brand img{
+      width:36px;height:36px;border-radius:8px;object-fit:cover;
+      transition:transform 0.3s var(--ease);
+    }
+    nav .brand img:hover{transform:scale(1.1) rotate(5deg)}
+    nav .links{display:flex;gap:14px;padding:6px 10px}
+    nav .links a{
+      color:var(--muted);text-decoration:none;font-weight:600;font-size:0.95rem;
+      padding:8px 10px;border-radius:10px;
+      transition:all 0.3s var(--ease);
+      position:relative;
+    }
+    nav .links a::after{
+      content:'';position:absolute;bottom:4px;left:50%;
+      width:0;height:2px;background:var(--neon);
+      transition:all 0.3s var(--ease);
+      transform:translateX(-50%);
+    }
+    nav .links a:hover{color:#fff;background:rgba(255,255,255,0.05)}
+    nav .links a:hover::after{width:60%}
+    
+    .hamburger{
+      display:none;width:46px;height:38px;border-radius:10px;
+      align-items:center;justify-content:center;background:transparent;
+      border:1px solid transparent;cursor:pointer;
+    }
+    .hamburger .line{
+      width:22px;height:2px;background:var(--muted);display:block;margin:3px 0;
+      transition:all .25s var(--ease)
+    }
+    
+    /* HERO */
+    header{display:grid;place-items:center;padding:100px 20px 40px;min-height:360px;position:relative;z-index:2}
+    .hero-card{
+      width:100%;max-width:var(--max-w);margin:auto;
+      background:linear-gradient(135deg, rgba(16,185,129,0.04), rgba(52,211,153,0.02));
+      border-radius:var(--radius);padding:36px;
+      display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:center;
+      border:1px solid var(--glass-border);
+      backdrop-filter:blur(var(--glass-blur));
+      box-shadow:0 10px 40px rgba(2,6,23,0.7);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card::before{
+      content:'';position:absolute;top:-50%;right:-50%;
+      width:200%;height:200%;
+      background:radial-gradient(circle, rgba(16,185,129,0.08), transparent 50%);
+      animation:pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1);opacity:0.5}
+      50%{transform:scale(1.1);opacity:0.3}
+    }
+    
+    .avatar{
+      width:160px;height:160px;border-radius:20px;overflow:hidden;flex-shrink:0;
+      border:2px solid rgba(16,185,129,0.3);
+      position:relative;
+      transition:all 0.4s var(--ease);
+    }
+    .avatar:hover{
+      transform:scale(1.05);
+      border-color:var(--neon);
+      box-shadow:0 0 30px rgba(16,185,129,0.4);
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    
+    .hero-content{position:relative;z-index:2}
+    .hero-content h1{
+      font-size:1.8rem;margin-bottom:8px;letter-spacing:-0.02em;
+      background:linear-gradient(135deg, #fff, var(--gold), var(--neon));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .hero-content p.lead{color:var(--muted);margin-bottom:14px;line-height:1.6}
+    .type{
+      color:var(--neon);font-weight:700;min-height:28px;
+      display:inline-block;
+      border-right:2px solid var(--neon);
+      padding-right:4px;
+      animation:blink 0.7s infinite;
+    }
+    @keyframes blink{
+      0%,49%{border-color:var(--neon)}
+      50%,100%{border-color:transparent}
+    }
+    
+    .cta{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+    .btn{
+      padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:700;
+      border:1px solid transparent;cursor:pointer;
+      transition:all 0.3s var(--ease);
+      position:relative;
+      overflow:hidden;
+    }
+    .btn::before{
+      content:'';position:absolute;top:50%;left:50%;
+      width:0;height:0;border-radius:50%;
+      background:rgba(255,255,255,0.2);
+      transition:all 0.5s var(--ease);
+      transform:translate(-50%,-50%);
+    }
+    .btn:hover::before{width:300px;height:300px}
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),var(--neon));
+      color:#022;box-shadow:0 8px 30px rgba(110,231,255,0.08);
+    }
+    .btn-primary:hover{
+      box-shadow:0 12px 40px rgba(110,231,255,0.2);
+      transform:translateY(-2px);
+    }
+    .btn-ghost{
+      background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--muted);
+    }
+    .btn-ghost:hover{
+      background:rgba(255,255,255,0.05);
+      border-color:var(--neon);
+      color:#fff;
+    }
+    
+    /* LAYOUT */
+    main{max-width:var(--max-w);margin:40px auto;padding:20px;position:relative;z-index:2}
+    .grid{display:grid;grid-template-columns:1fr 350px;gap:28px}
+    .card{
+      background:var(--card);border-radius:12px;padding:20px;
+      border:1px solid var(--glass-border);
+      backdrop-filter:blur(var(--glass-blur));
+      transition:all 0.3s var(--ease);
+    }
+    .card:hover{
+      border-color:rgba(16,185,129,0.2);
+      box-shadow:0 8px 30px rgba(16,185,129,0.08);
+      transform:translateY(-2px);
+    }
+    h2.section-title{
+      font-size:1.25rem;margin-bottom:12px;
+      background:linear-gradient(90deg, var(--gold), var(--neon));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    p{color:var(--muted);line-height:1.6}
+    
+    /* SERVICES */
+    .services{display:flex;gap:12px;flex-wrap:wrap}
+    .service{
+      flex:1 1 180px;
+      background:linear-gradient(135deg, rgba(16,185,129,0.06), rgba(52,211,153,0.03));
+      padding:16px;border-radius:12px;display:flex;gap:12px;align-items:center;
+      border:1px solid rgba(16,185,129,0.1);
+      transition:all 0.4s var(--ease);
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+    }
+    .service::before{
+      content:'';position:absolute;top:0;left:-100%;
+      width:100%;height:100%;
+      background:linear-gradient(90deg, transparent, rgba(16,185,129,0.15), transparent);
+      transition:left 0.6s var(--ease);
+    }
+    .service:hover::before{left:100%}
+    .service:hover{
+      background:linear-gradient(135deg, rgba(16,185,129,0.1), rgba(52,211,153,0.06));
+      border-color:rgba(16,185,129,0.3);
+      transform:translateY(-4px) scale(1.02);
+      box-shadow:0 12px 30px rgba(16,185,129,0.15);
+    }
+    .service svg{
+      width:40px;height:40px;flex-shrink:0;
+      color:var(--neon);
+      transition:transform 0.4s var(--ease);
+    }
+    .service:hover svg{transform:scale(1.1) rotate(5deg)}
+    .service h4{margin:0;font-size:1rem}
+    .service p{margin:4px 0 0;font-size:.9rem}
+    
+    /* PROJECTS */
+    .projects-list{display:flex;flex-direction:column;gap:12px}
+    .project{
+      padding:16px;border-radius:10px;
+      background:linear-gradient(135deg, rgba(0,0,0,0.2), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.04);
+      transition:all 0.4s var(--ease);
+      cursor:pointer;
+      position:relative;
+    }
+    .project::after{
+      content:'→';position:absolute;right:16px;top:50%;
+      transform:translateY(-50%) translateX(-10px);
+      opacity:0;
+      color:var(--neon);font-size:1.5rem;font-weight:bold;
+      transition:all 0.3s var(--ease);
+    }
+    .project:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+    .project:hover{
+      background:linear-gradient(135deg, rgba(16,185,129,0.06), rgba(52,211,153,0.03));
+      border-color:rgba(16,185,129,0.25);
+      transform:translateX(8px);
+      padding-right:48px;
+    }
+    .project h3{margin-bottom:6px;color:#fff}
+    
+    /* SIDEBAR */
+    .profile-card{text-align:center}
+    .profile-card h3{margin-top:10px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+    .pill{
+      padding:8px 14px;border-radius:999px;
+      background:rgba(255,255,255,0.03);
+      font-weight:600;font-size:.85rem;
+      border:1px solid rgba(255,255,255,0.05);
+      transition:all 0.3s var(--ease);
+      cursor:pointer;
+    }
+    .pill:hover{
+      background:rgba(16,185,129,0.15);
+      border-color:var(--neon);
+      transform:translateY(-2px);
+      box-shadow:0 4px 15px rgba(16,185,129,0.25);
+    }
+    
+    /* WHATSAPP FLOAT */
+    .whatsapp{
+      position:fixed;right:18px;bottom:18px;
+      background:linear-gradient(135deg,#25D366,#1ebe57);
+      width:56px;height:56px;border-radius:999px;
+      display:grid;place-items:center;
+      box-shadow:0 10px 30px rgba(37,211,102,0.3);
+      z-index:80;
+      transition:all 0.3s var(--ease);
+      animation:bounce 2s infinite;
+    }
+    .whatsapp:hover{
+      transform:scale(1.1);
+      box-shadow:0 15px 40px rgba(37,211,102,0.5);
+    }
+    .whatsapp a{display:block;color:white;text-decoration:none}
+    .whatsapp::before{
+      content:'Chat with me!';
+      position:absolute;
+      right:70px;
+      background:linear-gradient(135deg,#25D366,#1ebe57);
+      color:white;
+      padding:10px 16px;
+      border-radius:10px;
+      font-size:0.9rem;
+      font-weight:600;
+      white-space:nowrap;
+      opacity:0;
+      pointer-events:none;
+      transform:translateX(10px);
+      transition:all 0.3s var(--ease);
+      box-shadow:0 8px 20px rgba(37,211,102,0.3);
+    }
+    .whatsapp::after{
+      content:'';
+      position:absolute;
+      right:62px;
+      border:8px solid transparent;
+      border-left-color:#25D366;
+      opacity:0;
+      transition:all 0.3s var(--ease);
+    }
+    .whatsapp:hover::before{
+      opacity:1;
+      transform:translateX(0);
+    }
+    .whatsapp:hover::after{
+      opacity:1;
+    }
+    @keyframes bounce{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+    }
+    
+    /* Social Links */
+    .social-links{
+      display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap;
+    }
+    .social-btn{
+      width:44px;height:44px;border-radius:12px;
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.06);
+      display:grid;place-items:center;
+      transition:all 0.3s var(--ease);
+      color:var(--muted);
+    }
+    .social-btn:hover{
+      background:rgba(16,185,129,0.12);
+      border-color:var(--neon);
+      transform:translateY(-3px);
+      box-shadow:0 8px 20px rgba(16,185,129,0.25);
+      color:var(--neon);
+    }
+    .social-btn svg{width:22px;height:22px}
+    
+    /* FOOTER */
+    footer{margin-top:30px;padding:20px;text-align:center;color:var(--muted);position:relative;z-index:2}
+    
+    /* ANIMATIONS & REVEAL */
+    .reveal{
+      opacity:0;transform:translateY(30px);
+      transition:opacity .8s var(--ease),transform .8s var(--ease);
+    }
+    .reveal.active{opacity:1;transform:none}
+    
+    /* Progress Bar */
+    .progress-bar{
+      position:fixed;top:0;left:0;width:0%;height:3px;
+      background:linear-gradient(90deg, var(--accent), var(--neon));
+      z-index:100;
+      transition:width 0.1s linear;
+    }
+    
+    /* RESPONSIVE */
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr}
+      .hero-card{grid-template-columns:120px 1fr}
+      nav .links{display:none}
+      .hamburger{display:flex}
+      nav.open .links{
+        display:flex;position:absolute;top:64px;left:50%;
+        transform:translateX(-50%);flex-direction:column;padding:12px;
+        background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+        border-radius:12px;backdrop-filter:blur(12px);
+        border:1px solid var(--glass-border);
+      }
+    }
+    
+    @media (max-width:480px){
+      .hero-card{grid-template-columns:1fr;gap:16px;padding:20px}
+      .avatar{width:120px;height:120px;margin:0 auto}
+      header{padding:70px 16px}
+      .hero-content{text-align:center}
+      .cta{justify-content:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-particles" id="particles"></div>
+  <div class="progress-bar" id="progressBar"></div>
+  
+  <nav id="nav">
+    <div class="brand" aria-hidden>
+      <img src="profile.jpg" alt="Logo"/>
+      <div style="font-weight:800">Abdikadir<span style="color:var(--neon)">M.</span></div>
+    </div>
+    <button class="hamburger" id="menuBtn" aria-label="Toggle menu" onclick="toggleMenu()">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
+    <div class="links" role="navigation">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="hero-card reveal">
+      <div class="avatar"><img src="WhatsApp Image 2025-10-18 at 20.03.56_67fc0f92.jpg" alt="Profile photo"/></div>
+      <div class="hero-content">
+        <h1>Abdikadir Mohamed Hussein</h1>
+        <p class="lead">Computer Science student passionate about building reliable systems and beautiful web experiences for real people.</p>
+        <div class="type" id="typing"></div>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:abdikadirmohamed995@gmail.com">Hire Me</a>
+          <a class="btn btn-ghost" href="cv.pdf" download>Download CV</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="card reveal">
+      <h2 class="section-title">About Me</h2>
+      <p>Hello! I'm <strong>Abdikadir Mohamed Hussein</strong>, a Computer Science student at Thika Technical Training Institute and a passionate Web Developer & Cybersecurity enthusiast based in Nairobi. I build modern, accessible web apps, secure networks, and tools that make teams more productive. I focus on pragmatic engineering, clean UX, and security-first thinking. With a strong foundation in programming and software development, I'm eager to apply my technical knowledge to real-world projects.</p>
+    </section>
+
+    <div class="grid">
+      <div>
+        <section id="services" class="card reveal">
+          <h2 class="section-title">Services / What I Do</h2>
+          <div class="services">
+            <div class="service">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3 6 6 .5-4.5 3.5L18.5 20 12 16.5 5.5 20 7.5 12 3 8.5 9 8.5 12 2z" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div>
+                <h4>Web Development</h4>
+                <p>Responsive sites, SPAs, Jamstack and performance-first builds.</p>
+              </div>
+            </div>
+
+            <div class="service">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="0.8"/><path d="M7 8h10" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/></svg>
+              <div>
+                <h4>Cybersecurity</h4>
+                <p>Vulnerability assessment, hardening, and secure deployment guidance.</p>
+              </div>
+            </div>
+
+            <div class="service">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16M4 12h10M4 17h16" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/></svg>
+              <div>
+                <h4>Networking</h4>
+                <p>Network design, configuration, and troubleshooting for small-to-medium setups.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" class="card reveal">
+          <h2 class="section-title">Projects</h2>
+          <div class="projects-list">
+            <article class="project">
+              <h3>Personal Portfolio Website</h3>
+              <p>Built a responsive portfolio website using HTML5, CSS3, and JavaScript with modern design principles, animations, and mobile-first approach. Features include smooth scrolling, intersection observer API, and optimized performance.</p>
+              <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+                <span style="font-size:0.8rem;color:var(--neon);background:rgba(16,185,129,0.1);padding:4px 10px;border-radius:6px">HTML/CSS</span>
+                <span style="font-size:0.8rem;color:var(--neon);background:rgba(16,185,129,0.1);padding:4px 10px;border-radius:6px">JavaScript</span>
+                <span style="font-size:0.8rem;color:var(--neon);background:rgba(16,185,129,0.1);padding:4px 10px;border-radius:6px">Responsive Design</span>
+              </div>
+            </article>
+
+            <article class="project">
+              <h3>Student Management System</h3>
+              <p>Developed a Python-based student management system for tracking student records, grades, and attendance. Implemented CRUD operations with data validation and file-based storage.</p>
+              <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+                <span style="font-size:0.8rem;color:var(--neon);background:rgba(16,185,129,0.1);padding:4px 10px;border-radius:6px">Python</span>
+                <span style="font-size:0.8rem;color:var(--neon);background:rgba(16,185,129,0.1);padding:4px 10px;border-radius:6px">Data Management</span>
+              </div>
+            </article>
+
+            <article class="project">
+              <h3>Network Security Lab Projects</h3>
+              <p>Completed hands-on cybersecurity labs including network packet analysis, vulnerability scanning, and basic penetration testing exercises. Applied security concepts learned in coursework.</p>
+              <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+                <span style="font-size:0.8rem;color:var(--neon);background:rgba(16,185,129,0.1);padding:4px 10px;border-radius:6px">Cybersecurity</span>
+                <span style="font-size:0.8rem;color:var(--neon);background:rgba(16,185,129,0.1);padding:4px 10px;border-radius:6px">Networking</span>
+              </div>
+            </article>
+          </div>
+          <p style="margin-top:16px;font-size:0.9rem;color:var(--muted);text-align:center">More projects coming soon as I continue my studies at Thika Technical Training Institute </p>
+        </section>
+      </div>
+
+      <aside class="profile-card card reveal">
+        <img src="WhatsApp Image 2025-10-18 at 20.03.56_67fc0f92.jpg" alt="Profile" style="width:110px;height:110px;border-radius:18px;display:block;margin:6px auto;object-fit:cover;border:1px solid rgba(255,255,255,0.04)"/>
+        <h3>Abdikadir Mohamed</h3>
+        <p style="color:var(--muted);margin-top:6px">Computer Science Student • Web Developer</p>
+        <p style="color:var(--muted);font-size:0.85rem;margin-top:4px">Thika Technical Training Institute</p>
+
+        <div style="margin-top:14px">
+          <h4 style="margin-bottom:8px">Top Skills</h4>
+          <div class="skills">
+            <span class="pill">HTML</span>
+            <span class="pill">CSS</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">Database Management</span>
+              <span class="pill">Php</span>
+                <span class="pill">Graphic Design</span>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <a class="btn btn-primary" href="mailto:abdikadirmohamed995@gmail.com">Contact</a>
+        </div>
+
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/abdikadir-mohamed-3b488b305/" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="https://github.com/abdikadirmohamed995-star" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="mailto:abdikadirmohamed995@gmail.com" class="social-btn" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
+          </a>
+          <a href="https://wa.me/254746457844" target="_blank" rel="noopener noreferrer" class="social-btn" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <section id="contact" class="card reveal" style="margin-top:20px">
+      <h2 class="section-title">Contact</h2>
+      <p>Prefer email? <strong>abdikadirmohamed995@gmail.com</strong> — or message me on WhatsApp.</p>
+      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="mailto:abdikadirmohamed995@gmail.com">Email Me</a>
+        <a class="btn btn-ghost" href="tel:+254746457844">Call / WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <a class="whatsapp" title="Chat on WhatsApp" href="https://wa.me/254746457844?text=Hi%20there!%20I%27d%20like%20to%20talk%20about%20a%20project" target="_blank" rel="noopener noreferrer">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,0.2))"><path d="M20.52 3.48A11.94 11.94 0 0 0 12 0C5.373 0 .051 5.322.051 11.95c0 2.11.553 4.173 1.605 6.01L0 24l6.246-1.642A11.939 11.939 0 0 0 12 24c6.627 0 11.949-5.322 11.949-11.95 0-3.2-1.246-6.196-3.429-8.57z" fill="#25D366"/><path d="M17.35 14.18c-.28-.14-1.66-.82-1.92-.92-.26-.1-.45-.14-.64.14-.18.28-.72.92-.88 1.11-.16.18-.32.2-.6.07-.28-.14-1.18-.43-2.25-1.39-.83-.74-1.39-1.66-1.55-1.94-.16-.28-.02-.43.12-.57.12-.12.28-.32.42-.48.14-.16.18-.28.28-.46.1-.18.04-.34-.02-.48-.07-.14-.64-1.54-.88-2.11-.23-.55-.47-.48-.64-.49-.16-.01-.36-.01-.56-.01-.18 0-.48.07-.73.34-.25.27-.97.95-.97 2.33 0 1.37.99 2.7 1.13 2.89.14.18 1.95 2.98 4.73 4.06 1.32.52 2.35.83 3.16 1.06 1.33.36 2.54.31 3.5.19.55-.07 1.66-.68 1.9-1.33.23-.65.23-1.2.16-1.33-.07-.14-.26-.21-.56-.35z" fill="#fff"/></svg>
+  </a>
+
+  <footer>
+    <div>© <span id="year"></span> Abdikadir Mohamed Hussein. Built with care.</div>
+  </footer>
+
+  <script>
+    // Background particles
+    (function(){
+      const container = document.getElementById('particles');
+      for(let i=0; i<12; i++){
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 100 + 50;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        p.style.animationDelay = Math.random() * 20 + 's';
+        p.style.animationDuration = (Math.random() * 10 + 15) + 's';
+        container.appendChild(p);
+      }
+    })();
+
+    // Progress bar
+    window.addEventListener('scroll', ()=>{
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const s = window.pageYOffset;
+      const p = (s / h) * 100;
+      document.getElementById('progressBar').style.width = p + '%';
+    });
+
+    // Nav scroll effect
+    window.addEventListener('scroll', ()=>{
+      const nav = document.getElementById('nav');
+      if(window.pageYOffset > 50){
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Typing effect
+    (function(){
+      const el = document.getElementById('typing');
+      const phrases = ['Computer Science Student', 'Web Developer', 'Problem Solver', 'Tech Enthusiast'];
+      let pi = 0; let idx = 0; let forward = true;
+      function tick(){
+        const str = phrases[pi];
+        if(forward){
+          idx++;
+          el.textContent = str.slice(0,idx);
+          if(idx === str.length){ forward=false; setTimeout(tick,1500); return }
+        } else {
+          idx--;
+          el.textContent = str.slice(0,idx);
+          if(idx===0){ forward=true; pi=(pi+1)%phrases.length }
+        }
+        setTimeout(tick, forward?90:50);
+      }
+      tick();
+    })();
+
+    // Nav toggle for small screens
+    function toggleMenu(){ document.getElementById('nav').classList.toggle('open'); }
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('active'); io.unobserve(e.target) } });
+    },{threshold:0.12});
+    reveals.forEach(r=>io.observe(r));
+
+    // Auto year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(!el) return; 
+        const y = el.getBoundingClientRect().top + window.pageYOffset - 80;
+        window.scrollTo({top:y,behavior:'smooth'});
+        if(document.getElementById('nav').classList.contains('open')) toggleMenu();
+      })
+    });
+  </script>
+</body>
+</html>
